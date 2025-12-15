@@ -1,7 +1,11 @@
 import './App.css';
 
 function App() {
-  return <>Principal</>;
+  return (
+    <>
+      <p>Principal </p>
+    </>
+  );
 }
 
 export default App;
