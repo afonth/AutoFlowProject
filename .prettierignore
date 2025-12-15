@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+.vite/
+.cache/
+*.min.js
+*.log
+coverage/
+public/
+/.turbo
+/.next
