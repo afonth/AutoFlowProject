@@ -26,4 +26,4 @@ dist-ssr
 #Backend
 .env
 .env.local
-.backend/*
+Backend/*
