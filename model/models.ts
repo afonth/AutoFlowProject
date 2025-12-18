@@ -3,7 +3,7 @@ export type OrdenTrabajo = {
   presupuesto: number;
   fecgaReserva: string;
   fechaEntrada: string;
-  fechaEntrega: string;
+  fechaEntrega?: string;
   cliente: string;
   piezas: Pieza[];
   estado:
