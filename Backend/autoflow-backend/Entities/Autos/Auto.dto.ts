@@ -1,4 +1,5 @@
 import { IsString, IsUUID, IsNumber, IsOptional } from 'class-validator';
+import { Type } from 'class-transformer';
 
 /* CREATE */
 export class CreateAutoDto {
@@ -7,6 +8,9 @@ export class CreateAutoDto {
 
   @IsUUID()
   clienteId: string;
+
+  @IsUUID()
+  ordenTrabajoId: string;
 
   @IsString()
   modelo: string;
@@ -22,16 +26,17 @@ export class UpdateAutoDto {
   marca: string;
 
   @IsOptional()
-  @IsUUID()
-  clienteId: string;
-
-  @IsOptional()
   @IsString()
   modelo: string;
 
   @IsOptional()
+  @Type(() => Number)
   @IsNumber()
   anio: number;
+
+  @IsOptional()
+  @IsUUID()
+  clienteId: string;
 }
 
 /*QUERY*/

@@ -21,7 +21,12 @@ export class TallerService {
      CREATE
   ========================= */
   async create(dto: CreateTallerDto): Promise<TallerResponseDto> {
-    const taller = this.tallerRepo.create(dto);
+    const taller = this.tallerRepo.create({
+      nombre: dto.nombre,
+      direccion: dto.direccion,
+      telefono: dto.telefono,
+      email: dto.email,
+    });
     const saved = await this.tallerRepo.save(taller);
     return this.toResponseDto(saved);
   }
