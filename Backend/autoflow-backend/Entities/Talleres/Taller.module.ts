@@ -13,4 +13,4 @@ import { TallerService } from './Taller.service';
   controllers: [TallerController],
   providers: [TallerService],
 })
-export class AutoModule {}
+export class TallerModule {}
