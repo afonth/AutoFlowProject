@@ -9,19 +9,32 @@ import {
   GetAutoQueryDto,
   AutoResponseDto,
 } from './Auto.dto';
+import { OrdenTrabajo } from 'Entities/OrdenTrabajo/OrdenTrabajo.entity';
+import { Cliente } from '../Clientes/Cliente.entity';
 
 @Injectable()
 export class AutoService {
   constructor(
     @InjectRepository(Auto)
     private readonly autoRepo: Repository<Auto>,
+    @InjectRepository(Cliente)
+    private readonly clienteRepo: Repository<Cliente>,
   ) {}
 
   /* =========================
        CREATE
     ========================= */
   async create(dto: CreateAutoDto): Promise<AutoResponseDto> {
-    const auto = this.autoRepo.create(dto);
+    const cliente = await this.clienteRepo.findOneBy({ id: dto.clienteId });
+    if (!cliente) throw new NotFoundException('Cliente no encontrado');
+
+    const auto = this.autoRepo.create({
+      marca: dto.marca,
+      modelo: dto.modelo,
+      anio: dto.anio,
+      cliente,
+    });
+
     const saved = await this.autoRepo.save(auto);
     return this.toResponseDto(saved);
   }
@@ -53,6 +66,12 @@ export class AutoService {
       });
     }
 
+    if (query.clienteId) {
+      qb.andWhere('cliente.id = :clienteId', {
+        clienteId: query.clienteId,
+      });
+    }
+
     const autos = await qb.getMany();
     return autos.map((a) => this.toResponseDto(a));
   }
@@ -63,7 +82,7 @@ export class AutoService {
   async findOne(id: string): Promise<AutoResponseDto> {
     const auto = await this.autoRepo.findOne({
       where: { id },
-      relations: ['clientes', 'ordenesTrabajo'],
+      relations: ['cliente', 'ordenesTrabajo'],
     });
 
     if (!auto) throw new NotFoundException('Auto no encontrado');
@@ -75,11 +94,23 @@ export class AutoService {
        UPDATE
     ========================= */
   async update(id: string, dto: UpdateAutoDto): Promise<AutoResponseDto> {
-    const auto = await this.autoRepo.findOneBy({ id });
+    const auto = await this.autoRepo.findOne({
+      where: { id },
+      relations: ['cliente'],
+    });
 
     if (!auto) throw new NotFoundException('Auto no encontrado');
 
-    Object.assign(auto, dto);
+    if (dto.clienteId) {
+      const cliente = await this.clienteRepo.findOneBy({ id: dto.clienteId });
+      if (!cliente) throw new NotFoundException('Cliente no encontrado');
+      auto.cliente = cliente;
+    }
+
+    if (dto.marca) auto.marca = dto.marca;
+    if (dto.modelo) auto.modelo = dto.modelo;
+    if (dto.anio) auto.anio = dto.anio;
+
     const saved = await this.autoRepo.save(auto);
     return this.toResponseDto(saved);
   }

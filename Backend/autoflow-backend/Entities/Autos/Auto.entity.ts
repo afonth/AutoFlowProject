@@ -22,7 +22,7 @@ export class Auto {
   @Column()
   anio: number;
 
-  @ManyToOne(() => Cliente, (cliente) => cliente.autos)
+  @ManyToOne(() => Cliente, (cliente) => cliente.autos, { nullable: false })
   cliente: Cliente;
 
   @OneToMany(() => OrdenTrabajo, (ot) => ot.auto)

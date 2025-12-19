@@ -21,7 +21,12 @@ export class ClienteService {
        CREATE
     ========================= */
   async create(dto: CreateClienteDto): Promise<ClienteResponseDto> {
-    const cliente = this.clienteRepo.create(dto);
+    const cliente = this.clienteRepo.create({
+      nombre: dto.nombre,
+      apellido: dto.apellido,
+      telefono: dto.telefono,
+      email: dto.email,
+    });
     const saved = await this.clienteRepo.save(cliente);
     return this.toResponseDto(saved);
   }
