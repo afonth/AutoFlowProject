@@ -3,15 +3,20 @@ import SidebarComponent from '@/components/Sidebar/Sidebar';
 
 export default function RootLayout() {
   const navigation = useNavigation();
+
   return (
-    <>
-      <header className="fixed w-full bg-white z-50">
+    <div className="flex min-h-screen">
+      {/* SIDEBAR */}
+      <aside>
         <SidebarComponent children={<p>Menu</p>} />
-      </header>
-      {navigation.state === 'loading' && <p>Is loading</p>}
-      <main className="mt-10">
+      </aside>
+
+      {/* MAIN CONTENT */}
+      <main className="flex-1 ml-64 p-6">
+        {navigation.state === 'loading' && <p className="mb-4 text-gray-500">Loading...</p>}
+
         <Outlet />
       </main>
-    </>
+    </div>
   );
 }

@@ -3,9 +3,9 @@ import { Calendar, Home, Inbox, Search, Settings } from 'lucide-react';
 export const MenuItems = [
   {
     title: 'Home',
-    url: '#',
+    url: '/',
     icon: Home,
-  },
+  }, 
   {
     title: 'Inbox',
     url: '#',
