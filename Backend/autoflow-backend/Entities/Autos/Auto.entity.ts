@@ -5,8 +5,8 @@ import {
   ManyToOne,
   OneToMany,
 } from 'typeorm';
-import { Cliente } from '../Clientes/Cliente.entity';
-import { OrdenTrabajo } from 'Entities/OrdenTrabajo/OrdenTrabajo.entity';
+import { Cliente } from '../Clientes/cliente.entity';
+import { OrdenTrabajo } from 'Entities/OrdenTrabajo/ordenTrabajo.entity';
 
 @Entity()
 export class Auto {

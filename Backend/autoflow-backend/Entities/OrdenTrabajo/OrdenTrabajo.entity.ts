@@ -1,9 +1,9 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
-import { Cliente } from '../Clientes/Cliente.entity';
-import { Auto } from '../Autos/Auto.entity';
-import { Mecanico } from '../Mecanicos/Mecanico.entity';
+import { Cliente } from '../Clientes/cliente.entity';
+import { Auto } from '../Autos/auto.entity';
+import { Mecanico } from '../Mecanicos/mecanico.entity';
 import { EstadoOrdenTrabajo } from '../../Enum/estados';
-import { Taller } from '../Talleres/Taller.entity';
+import { Taller } from '../Talleres/taller.entity';
 
 @Entity()
 export class OrdenTrabajo {
@@ -23,8 +23,8 @@ export class OrdenTrabajo {
   fechaEntrega?: Date;
 
   @Column({
-    type: 'enum',
-    enum: EstadoOrdenTrabajo,
+    type: 'varchar',
+    length: 20,
   })
   estado: EstadoOrdenTrabajo;
 

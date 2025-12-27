@@ -1,12 +1,12 @@
 import { Controller, Get, Post, Put, Param, Body, Query } from '@nestjs/common';
 
-import { ClienteService } from './Cliente.service';
+import { ClienteService } from './cliente.service';
 import {
   CreateClienteDto,
   UpdateClienteDto,
   GetClienteQueryDto,
   ClienteResponseDto,
-} from './Cliente.dto';
+} from './cliente.dto';
 
 @Controller('clientes')
 export class ClienteController {

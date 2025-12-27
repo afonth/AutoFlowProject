@@ -1,12 +1,12 @@
 import { Controller, Get, Post, Put, Param, Body, Query } from '@nestjs/common';
 
-import { TallerService } from './Taller.service';
+import { TallerService } from './taller.service';
 import {
   CreateTallerDto,
   UpdateTallerDto,
   GetTallerQueryDto,
   TallerResponseDto,
-} from './Taller.dto';
+} from './taller.dto';
 
 @Controller('talleres')
 export class TallerController {

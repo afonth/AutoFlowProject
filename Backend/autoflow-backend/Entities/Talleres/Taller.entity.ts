@@ -1,7 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
-import { Mecanico } from '../Mecanicos/Mecanico.entity';
-import { Cliente } from '../Clientes/Cliente.entity';
-import { OrdenTrabajo } from '../OrdenTrabajo/OrdenTrabajo.entity';
+import { Mecanico } from '../Mecanicos/mecanico.entity';
+import { Cliente } from '../Clientes/cliente.entity';
+import { OrdenTrabajo } from '../OrdenTrabajo/ordenTrabajo.entity';
 
 @Entity()
 export class Taller {

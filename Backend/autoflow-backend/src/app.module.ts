@@ -1,19 +1,19 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
+
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { AutoModule } from 'Entities/Autos/Auto.module';
-import { ClienteModule } from 'Entities/Clientes/Cliente.module';
-import { OrdenTrabajoModule } from 'Entities/OrdenTrabajo/OrdenTrabajo.module';
-import { MecanicoModule } from 'Entities/Mecanicos/Mecanico.module';
-import { TallerModule } from 'Entities/Talleres/Taller.module';
+
+import { AutoModule } from '../Entities/Autos/auto.module';
+import { ClienteModule } from '../Entities/Clientes/cliente.module';
+import { TallerModule } from '../Entities/Talleres/taller.module';
+import { MecanicoModule } from '../Entities/Mecanicos/mecanico.module';
+import { OrdenTrabajoModule } from '../Entities/OrdenTrabajo/ordenTrabajo.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({
-      isGlobal: true,
-    }),
+    ConfigModule.forRoot({ isGlobal: true }),
 
     TypeOrmModule.forRoot({
       type: 'mssql',
@@ -22,20 +22,19 @@ import { TallerModule } from 'Entities/Talleres/Taller.module';
       username: process.env.DB_USERNAME,
       password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME,
-      //autoLoadEntities: true,
-      entities: [__dirname + '/**/*.entity{.ts,.js}'],
+      //entities: [__dirname + '/**/*.entity{.ts,.js}'],
+      autoLoadEntities: true,
       synchronize: true,
       options: {
         encrypt: false,
         trustServerCertificate: true,
       },
     }),
-
     AutoModule,
     ClienteModule,
-    OrdenTrabajoModule,
-    MecanicoModule,
     TallerModule,
+    MecanicoModule,
+    OrdenTrabajoModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -2,13 +2,13 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
-import { Mecanico } from './Mecanico.entity';
+import { Mecanico } from './mecanico.entity';
 import {
   CreateMecanicoDto,
   UpdateMecanicoDto,
   GetMecanicoQueryDto,
   MecanicoResponseDto,
-} from './Mecanico.dto';
+} from './mecanico.dto';
 
 @Injectable()
 export class MecanicoService {

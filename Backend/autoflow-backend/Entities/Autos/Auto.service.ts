@@ -2,15 +2,15 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
-import { Auto } from './Auto.entity';
+import { Auto } from './auto.entity';
 import {
   CreateAutoDto,
   UpdateAutoDto,
   GetAutoQueryDto,
   AutoResponseDto,
-} from './Auto.dto';
-import { OrdenTrabajo } from 'Entities/OrdenTrabajo/OrdenTrabajo.entity';
-import { Cliente } from '../Clientes/Cliente.entity';
+} from './auto.dto';
+import { OrdenTrabajo } from 'Entities/OrdenTrabajo/ordenTrabajo.entity';
+import { Cliente } from '../Clientes/cliente.entity';
 
 @Injectable()
 export class AutoService {

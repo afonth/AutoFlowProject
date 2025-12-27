@@ -1,9 +1,9 @@
-import { Calendar, Home, Inbox, Search, Settings } from 'lucide-react';
+import { Calendar, Home, Inbox, Search, Settings, Wrench } from 'lucide-react';
 
 export const MenuItems = [
   {
     title: 'Home',
-    url: '#',
+    url: '/',
     icon: Home,
   },
   {
@@ -15,6 +15,11 @@ export const MenuItems = [
     title: 'Calendar',
     url: '#',
     icon: Calendar,
+  },
+  {
+    title: 'Taller',
+    url: '/taller',
+    icon: Wrench,
   },
   {
     title: 'Search',

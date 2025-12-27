@@ -1,12 +1,12 @@
 import { Controller, Get, Post, Put, Param, Body, Query } from '@nestjs/common';
 
-import { OrdenesTrabajoService } from './OrdenTrabajo.service';
+import { OrdenesTrabajoService } from './ordenTrabajo.service';
 import {
   CreateOrdenTrabajoDto,
   UpdateOrdenTrabajoDto,
   GetOrdenTrabajoQueryDto,
   OrdenTrabajoResponseDto,
-} from './OrdenTrabajo.dto';
+} from './ordenTrabajo.dto';
 
 @Controller('ordenes-trabajo')
 export class OrdenesTrabajoController {

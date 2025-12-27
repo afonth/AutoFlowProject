@@ -2,13 +2,13 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
-import { Cliente } from './Cliente.entity';
+import { Cliente } from './cliente.entity';
 import {
   CreateClienteDto,
   UpdateClienteDto,
   GetClienteQueryDto,
   ClienteResponseDto,
-} from './Cliente.dto';
+} from './cliente.dto';
 
 @Injectable()
 export class ClienteService {

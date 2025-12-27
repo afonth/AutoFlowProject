@@ -6,18 +6,18 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
-import { OrdenTrabajo } from './OrdenTrabajo.entity';
-import { Cliente } from '../Clientes/Cliente.entity';
-import { Auto } from '../Autos/Auto.entity';
-import { Mecanico } from '../Mecanicos/Mecanico.entity';
-import { Taller } from '../Talleres/Taller.entity';
+import { OrdenTrabajo } from './ordenTrabajo.entity';
+import { Cliente } from '../Clientes/cliente.entity';
+import { Auto } from '../Autos/auto.entity';
+import { Mecanico } from '../Mecanicos/mecanico.entity';
+import { Taller } from '../Talleres/taller.entity';
 //import { Pieza } from "../Piezas/Pieza.entity";
 import {
   CreateOrdenTrabajoDto,
   UpdateOrdenTrabajoDto,
   GetOrdenTrabajoQueryDto,
   OrdenTrabajoResponseDto,
-} from './OrdenTrabajo.dto';
+} from './ordenTrabajo.dto';
 import { EstadoOrdenTrabajo } from '../../Enum/estados';
 
 @Injectable()

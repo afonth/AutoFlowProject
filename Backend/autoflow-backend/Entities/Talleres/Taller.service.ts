@@ -2,13 +2,13 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
-import { Taller } from './Taller.entity';
+import { Taller } from './taller.entity';
 import {
   CreateTallerDto,
   UpdateTallerDto,
   GetTallerQueryDto,
   TallerResponseDto,
-} from './Taller.dto';
+} from './taller.dto';
 
 @Injectable()
 export class TallerService {
@@ -28,7 +28,16 @@ export class TallerService {
       email: dto.email,
     });
     const saved = await this.tallerRepo.save(taller);
-    return this.toResponseDto(saved);
+
+    const fullTaller = await this.tallerRepo.findOne({
+      where: { id: saved.id },
+      relations: ['mecanicos', 'clientes', 'ordenesTrabajo'],
+    });
+    if (!fullTaller) {
+      throw new NotFoundException('Taller creado pero no encontrado');
+    }
+
+    return this.toResponseDto(fullTaller);
   }
 
   /* =========================

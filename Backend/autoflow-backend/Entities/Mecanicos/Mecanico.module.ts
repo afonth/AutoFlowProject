@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Taller } from '../Talleres/Taller.entity';
-import { OrdenTrabajo } from 'Entities/OrdenTrabajo/OrdenTrabajo.entity';
-import { Mecanico } from './Mecanico.entity';
-import { MecanicoController } from './Mecanico.controller';
-import { MecanicoService } from './Mecanico.service';
+import { Taller } from '../Talleres/taller.entity';
+import { OrdenTrabajo } from 'Entities/OrdenTrabajo/ordenTrabajo.entity';
+import { Mecanico } from './mecanico.entity';
+import { MecanicoController } from './mecanico.controller';
+import { MecanicoService } from './mecanico.service';
 @Module({
   imports: [TypeOrmModule.forFeature([Mecanico, Taller, OrdenTrabajo])],
   controllers: [MecanicoController],

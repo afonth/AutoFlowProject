@@ -1,12 +1,12 @@
 import { Controller, Get, Post, Put, Param, Body, Query } from '@nestjs/common';
 
-import { MecanicoService } from './Mecanico.service';
+import { MecanicoService } from './mecanico.service';
 import {
   CreateMecanicoDto,
   UpdateMecanicoDto,
   GetMecanicoQueryDto,
   MecanicoResponseDto,
-} from './Mecanico.dto';
+} from './mecanico.dto';
 
 @Controller('mecanicos')
 export class MecanicoController {

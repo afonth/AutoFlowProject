@@ -1,12 +1,12 @@
 import { Controller, Get, Post, Put, Param, Body, Query } from '@nestjs/common';
 
-import { AutoService } from './Auto.service';
+import { AutoService } from './auto.service';
 import {
   CreateAutoDto,
   UpdateAutoDto,
   GetAutoQueryDto,
   AutoResponseDto,
-} from './Auto.dto';
+} from './auto.dto';
 
 @Controller('autos')
 export class AutoController {
