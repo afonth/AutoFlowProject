@@ -12,7 +12,7 @@ export default function RootLayout() {
       </aside>
 
       {/* MAIN CONTENT */}
-      <main className="flex-1 ml-64 p-6">
+      <main className="flex-1  p-6">
         {navigation.state === 'loading' && <p className="mb-4 text-gray-500">Loading...</p>}
 
         <Outlet />

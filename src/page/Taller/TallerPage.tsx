@@ -1,9 +1,11 @@
-import CrudComponent from '@/components/GCrudComponent';
+import CrudButton from '@/components/GCrudComponent';
+import GalleryTallerComponent from '@/components/Taller/GalleryTaller';
 export default function TallerPage() {
   return (
     <>
       <h1>Taller Page</h1>
-      <CrudComponent entity="Taller" />
+      <CrudButton entity="Taller" action="create" />
+      <GalleryTallerComponent />
     </>
   );
 }

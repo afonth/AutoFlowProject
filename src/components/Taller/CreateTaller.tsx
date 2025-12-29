@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { toast } from 'sonner';
 
 type CreateTallerFormData = {
   nombre: string;
@@ -61,10 +62,10 @@ export default function CreateTallerForm() {
         body: JSON.stringify(form),
       });
 
-      alert('Taller creado correctamente');
+      toast.success('Taller creado correctamente');
       setForm({ nombre: '', direccion: '', telefono: '', email: '' });
     } catch (error) {
-      alert('Error al crear el taller');
+      toast.error('Error al crear el taller');
     } finally {
       setLoading(false);
     }
@@ -72,8 +73,6 @@ export default function CreateTallerForm() {
 
   return (
     <div className="max-w-lg mx-auto mt-10 bg-white p-6 rounded-2xl shadow">
-      <h2 className="text-xl font-semibold mb-4">Crear Taller</h2>
-
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* NOMBRE */}
         <div>
