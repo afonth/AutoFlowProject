@@ -2,6 +2,7 @@ import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 import { Mecanico } from '../Mecanicos/mecanico.entity';
 import { Cliente } from '../Clientes/cliente.entity';
 import { OrdenTrabajo } from '../OrdenTrabajo/ordenTrabajo.entity';
+import { Almacen } from '../Almacen/almacen.entity';
 
 @Entity()
 export class Taller {
@@ -28,4 +29,7 @@ export class Taller {
 
   @OneToMany(() => OrdenTrabajo, (ot) => ot.taller)
   ordenesTrabajo: OrdenTrabajo[];
+
+  @OneToMany(() => Almacen, (almacen) => almacen.taller)
+  almacenes?: Almacen[];
 }

@@ -10,7 +10,11 @@ import { ClienteModule } from '../Entities/Clientes/cliente.module';
 import { TallerModule } from '../Entities/Talleres/taller.module';
 import { MecanicoModule } from '../Entities/Mecanicos/mecanico.module';
 import { OrdenTrabajoModule } from '../Entities/OrdenTrabajo/ordenTrabajo.module';
-
+import { AlmacenModule } from 'Entities/Almacen/almacen.module';
+import { StockPiezasModule } from 'Entities/StockPiezas/stockPiezas.module';
+import { PiezaModule } from 'Entities/Piezas/pieza.module';
+import { PresupuestoPiezaModule } from 'Entities/PresupuestoPieza/presupuestoPieza.module';
+import { PresupuestoModule } from 'Entities/Presupuesto/presupuesto.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -35,6 +39,11 @@ import { OrdenTrabajoModule } from '../Entities/OrdenTrabajo/ordenTrabajo.module
     TallerModule,
     MecanicoModule,
     OrdenTrabajoModule,
+    AlmacenModule,
+    StockPiezasModule,
+    PiezaModule,
+    PresupuestoPiezaModule,
+    PresupuestoModule,
   ],
   controllers: [AppController],
   providers: [AppService],

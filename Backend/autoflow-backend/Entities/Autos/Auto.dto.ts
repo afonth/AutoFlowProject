@@ -6,6 +6,9 @@ export class CreateAutoDto {
   @IsString()
   marca: string;
 
+  @IsString()
+  matricula: string;
+
   @IsUUID()
   clienteId: string;
 
@@ -24,6 +27,10 @@ export class UpdateAutoDto {
   @IsOptional()
   @IsString()
   marca: string;
+
+  @IsOptional()
+  @IsString()
+  matricula: string;
 
   @IsOptional()
   @IsString()
@@ -46,6 +53,10 @@ export class GetAutoQueryDto {
   marca: string;
 
   @IsOptional()
+  @IsString()
+  matricula: string;
+
+  @IsOptional()
   @IsUUID()
   clienteId: string;
 
@@ -62,12 +73,15 @@ export class GetAutoQueryDto {
 export class AutoResponseDto {
   id: string;
   marca: string;
+  matricula: string;
   modelo: string;
   anio: number;
 
   cliente: {
     id: string;
+    CI: string;
     nombre: string;
+    apellido: string;
     telefono: string;
     email: string;
   };

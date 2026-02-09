@@ -11,6 +11,7 @@ import { Cliente } from '../Clientes/cliente.entity';
 import { Auto } from '../Autos/auto.entity';
 import { Mecanico } from '../Mecanicos/mecanico.entity';
 import { Taller } from '../Talleres/taller.entity';
+import { MovimientoStock } from '../MovimientoStock/movimientoStock.entity';
 //import { Pieza } from "../Piezas/Pieza.entity";
 import {
   CreateOrdenTrabajoDto,
@@ -25,6 +26,9 @@ export class OrdenesTrabajoService {
   constructor(
     @InjectRepository(OrdenTrabajo)
     private readonly ordenRepo: Repository<OrdenTrabajo>,
+
+    @InjectRepository(MovimientoStock)
+    private readonly movimientoStockRepo: Repository<MovimientoStock>,
 
     @InjectRepository(Cliente)
     private readonly clienteRepo: Repository<Cliente>,
@@ -99,7 +103,9 @@ export class OrdenesTrabajoService {
       .createQueryBuilder('orden')
       .leftJoinAndSelect('orden.cliente', 'cliente')
       .leftJoinAndSelect('orden.auto', 'auto')
-      .leftJoinAndSelect('orden.mecanico', 'mecanico');
+      .leftJoinAndSelect('orden.mecanico', 'mecanico')
+      .leftJoinAndSelect('orden.movimientosStock', 'movimientosStock')
+      .leftJoinAndSelect('movimientosStock.pieza', 'pieza');
 
     if (query.estado) {
       qb.andWhere('orden.estado = :estado', { estado: query.estado });
@@ -134,7 +140,13 @@ export class OrdenesTrabajoService {
   async findOne(id: string): Promise<OrdenTrabajoResponseDto> {
     const orden = await this.ordenRepo.findOne({
       where: { id },
-      relations: ['cliente', 'auto', 'mecanico'],
+      relations: [
+        'cliente',
+        'auto',
+        'mecanico',
+        'movimientosStock',
+        'movimientosStock.pieza',
+      ],
     });
 
     if (!orden) throw new NotFoundException('Orden de trabajo no encontrada');
@@ -216,22 +228,39 @@ export class OrdenesTrabajoService {
       estado: orden.estado,
       presupuesto: orden.presupuesto,
       descripcion: orden.descripcion,
+
       cliente: {
         id: orden.cliente.id,
         nombre: orden.cliente.nombre,
         apellido: orden.cliente.apellido,
       },
+
       auto: {
         id: orden.auto.id,
         marca: orden.auto.marca,
         modelo: orden.auto.modelo,
         anio: orden.auto.anio,
       },
+
       mecanico: {
         id: orden.mecanico.id,
         nombre: orden.mecanico.nombre,
         apellido: orden.mecanico.apellido,
       },
+
+      movimientosStock:
+        orden.movimientosStock?.map((ms) => ({
+          id: ms.id,
+          cantidad: ms.cantidad,
+          tipo: ms.tipo,
+          fecha: ms.fecha,
+          observacion: ms.observacion,
+          pieza: {
+            id: ms.pieza.id,
+            nombre: ms.pieza.nombre,
+            codigo: ms.pieza.codigo,
+          },
+        })) ?? [],
     };
   }
 }

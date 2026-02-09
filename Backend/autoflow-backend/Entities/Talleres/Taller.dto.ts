@@ -80,4 +80,10 @@ export class TallerResponseDto {
     presupuesto: number;
     estado: string;
   }[];
+
+  almacenes?: {
+    id: string;
+    nombre: string;
+    ubicacion?: string;
+  }[];
 }

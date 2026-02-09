@@ -16,6 +16,9 @@ export class Auto {
   @Column()
   marca: string;
 
+  @Column({ unique: true })
+  matricula: string;
+
   @Column()
   modelo: string;
 

@@ -3,6 +3,9 @@ import { IsString, IsOptional } from 'class-validator';
 /* CREATE */
 export class CreateMecanicoDto {
   @IsString()
+  CI: string;
+
+  @IsString()
   nombre: string;
 
   @IsString()
@@ -19,12 +22,19 @@ export class CreateMecanicoDto {
 
   @IsString()
   rol: string;
+
+  @IsString()
+  tallerId: string;
 }
 
 /* UPDATE */
 export class UpdateMecanicoDto {
   @IsOptional()
   @IsString()
+  CI: string;
+
+  @IsOptional()
+  @IsString()
   nombre: string;
 
   @IsOptional()
@@ -46,10 +56,18 @@ export class UpdateMecanicoDto {
   @IsOptional()
   @IsString()
   rol: string;
+
+  @IsOptional()
+  @IsString()
+  tallerId: string;
 }
 
-/* UPDATE */
+/* QUERY */
 export class GetMecanicoQueryDto {
+  @IsOptional()
+  @IsString()
+  CI: string;
+
   @IsOptional()
   @IsString()
   nombre: string;
@@ -78,6 +96,7 @@ export class GetMecanicoQueryDto {
 /*RESPONSE*/
 export class MecanicoResponseDto {
   id: string;
+  CI: string;
   nombre: string;
   apellido: string;
   categoria: string;
@@ -90,7 +109,7 @@ export class MecanicoResponseDto {
     direccion: string;
     telefono: string;
     email: string;
-  };
+  } | null;
   ordenesTrabajo: {
     id: string;
     descripcion: string;

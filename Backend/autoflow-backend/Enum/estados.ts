@@ -5,4 +5,5 @@ export enum EstadoOrdenTrabajo {
   ESPERANDO_REPUESTOS = 'Esperando repuestos',
   TERMINADO = 'Terminado',
   ENTREGADO = 'Entregado',
+  CANCELADO = 'Cancelado',
 }

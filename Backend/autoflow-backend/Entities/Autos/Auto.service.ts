@@ -9,7 +9,7 @@ import {
   GetAutoQueryDto,
   AutoResponseDto,
 } from './auto.dto';
-import { OrdenTrabajo } from 'Entities/OrdenTrabajo/ordenTrabajo.entity';
+//import { OrdenTrabajo } from 'Entities/OrdenTrabajo/ordenTrabajo.entity';
 import { Cliente } from '../Clientes/cliente.entity';
 
 @Injectable()
@@ -30,6 +30,7 @@ export class AutoService {
 
     const auto = this.autoRepo.create({
       marca: dto.marca,
+      matricula: dto.matricula,
       modelo: dto.modelo,
       anio: dto.anio,
       cliente,
@@ -51,6 +52,12 @@ export class AutoService {
     if (query.marca) {
       qb.andWhere('auto.marca LIKE :marca', {
         marca: `%${query.marca}%`,
+      });
+    }
+
+    if (query.matricula) {
+      qb.andWhere('auto.matricula LIKE :matricula', {
+        matricula: `%${query.matricula}%`,
       });
     }
 
@@ -108,6 +115,7 @@ export class AutoService {
     }
 
     if (dto.marca) auto.marca = dto.marca;
+    if (dto.matricula) auto.matricula = dto.matricula;
     if (dto.modelo) auto.modelo = dto.modelo;
     if (dto.anio) auto.anio = dto.anio;
 
@@ -133,12 +141,15 @@ export class AutoService {
     return {
       id: auto.id,
       marca: auto.marca,
+      matricula: auto.matricula,
       modelo: auto.modelo,
       anio: auto.anio,
 
       cliente: {
         id: auto.cliente.id,
+        CI: auto.cliente.CI,
         nombre: auto.cliente.nombre,
+        apellido: auto.cliente.apellido,
         telefono: auto.cliente.telefono,
         email: auto.cliente.email,
       },

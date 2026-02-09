@@ -22,12 +22,14 @@ export class MecanicoService {
     ========================= */
   async create(dto: CreateMecanicoDto): Promise<MecanicoResponseDto> {
     const mecanico = this.mecanicoRepo.create({
+      CI: dto.CI,
       nombre: dto.nombre,
       apellido: dto.apellido,
       telefono: dto.telefono,
       email: dto.email,
       categoria: dto.categoria,
       rol: dto.rol,
+      taller: { id: dto.tallerId },
     });
     const saved = await this.mecanicoRepo.save(mecanico);
     return this.toResponseDto(saved);
@@ -41,6 +43,12 @@ export class MecanicoService {
       .createQueryBuilder('mecanico')
       .leftJoinAndSelect('mecanico.taller', 'taller')
       .leftJoinAndSelect('mecanico.ordenesTrabajo', 'ordenesTrabajo');
+
+    if (query.CI) {
+      qb.andWhere('mecanico.CI LIKE :CI', {
+        CI: `%${query.CI}%`,
+      });
+    }
 
     if (query.nombre) {
       qb.andWhere('mecanico.nombre LIKE :nombre', {
@@ -128,6 +136,7 @@ export class MecanicoService {
   private toResponseDto(mecanico: Mecanico): MecanicoResponseDto {
     return {
       id: mecanico.id,
+      CI: mecanico.CI,
       nombre: mecanico.nombre,
       apellido: mecanico.apellido,
       telefono: mecanico.telefono,
@@ -135,13 +144,15 @@ export class MecanicoService {
       categoria: mecanico.categoria,
       rol: mecanico.rol,
 
-      taller: {
-        id: mecanico.taller.id,
-        nombre: mecanico.taller.nombre,
-        direccion: mecanico.taller.direccion,
-        telefono: mecanico.taller.telefono,
-        email: mecanico.taller.email,
-      },
+      taller: mecanico.taller
+        ? {
+            id: mecanico.taller.id,
+            nombre: mecanico.taller.nombre,
+            direccion: mecanico.taller.direccion,
+            telefono: mecanico.taller.telefono,
+            email: mecanico.taller.email,
+          }
+        : null,
 
       ordenesTrabajo:
         mecanico.ordenesTrabajo?.map((ot) => ({

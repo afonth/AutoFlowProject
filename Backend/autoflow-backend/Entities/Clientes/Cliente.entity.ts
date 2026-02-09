@@ -14,6 +14,9 @@ export class Cliente {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+  @Column({ unique: true })
+  CI: string;
+
   @Column()
   nombre: string;
 
@@ -26,7 +29,7 @@ export class Cliente {
   @Column()
   email: string;
 
-  @ManyToOne(() => Taller, (t) => t.mecanicos)
+  @ManyToOne(() => Taller, (t) => t.clientes)
   taller: Taller;
 
   @OneToMany(() => Auto, (auto) => auto.cliente)

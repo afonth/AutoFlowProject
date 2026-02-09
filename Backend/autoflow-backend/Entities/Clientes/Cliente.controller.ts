@@ -40,6 +40,15 @@ export class ClienteController {
   }
 
   /* =========================
+     GET AUTOS BY CLIENTE ID
+     GET /clientes/:id/autos
+  ========================= */
+  @Get(':id/autos')
+  getAutosByClienteId(@Param('id') id: string) {
+    return this.clienteService.getAutosByClienteId(id);
+  }
+
+  /* =========================
      UPDATE
      PUT /clientes/:id
   ========================= */

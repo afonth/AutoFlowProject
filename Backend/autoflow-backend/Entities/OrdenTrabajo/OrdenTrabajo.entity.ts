@@ -1,9 +1,16 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  OneToMany,
+} from 'typeorm';
 import { Cliente } from '../Clientes/cliente.entity';
 import { Auto } from '../Autos/auto.entity';
 import { Mecanico } from '../Mecanicos/mecanico.entity';
 import { EstadoOrdenTrabajo } from '../../Enum/estados';
 import { Taller } from '../Talleres/taller.entity';
+import { MovimientoStock } from '../MovimientoStock/movimientoStock.entity';
 
 @Entity()
 export class OrdenTrabajo {
@@ -42,4 +49,7 @@ export class OrdenTrabajo {
 
   @ManyToOne(() => Mecanico, (m) => m.ordenesTrabajo, { nullable: false })
   mecanico: Mecanico;
+
+  @OneToMany(() => MovimientoStock, (ms) => ms.ordenTrabajo)
+  movimientosStock?: MovimientoStock[];
 }

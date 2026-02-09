@@ -14,6 +14,9 @@ export class Mecanico {
   id: string;
 
   @Column()
+  CI: string;
+
+  @Column()
   nombre: string;
 
   @Column()

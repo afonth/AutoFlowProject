@@ -96,4 +96,17 @@ export class OrdenTrabajoResponseDto {
     nombre: string;
     apellido: string;
   };
+
+  movimientosStock?: {
+    id: string;
+    cantidad: number;
+    tipo: string;
+    pieza: {
+      id: string;
+      nombre: string;
+      codigo: string;
+    };
+    fecha: Date;
+    observacion?: string;
+  }[];
 }
